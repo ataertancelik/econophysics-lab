@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local files
+*.sqlite3
+.ipynb_checkpoints/
+.env
+staticfiles/
