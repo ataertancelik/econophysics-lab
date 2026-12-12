@@ -1,0 +1,6 @@
+Django==6.1.4
+numpy
+scipy
+pandas
+gunicorn
+whitenoise
