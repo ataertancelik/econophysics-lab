@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korelasyon Analizi | Econophysics Lab</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1626;--panel:#1b304b;--panel2:#203956;--line:#3d5878;--text:#f1f6fd;--muted:#bfd0e4;--blue:#75b7ff;--blue2:#438ce0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 18% 0%,#213e60 0%,#12243a 44%,var(--bg) 100%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.navbar{background:rgba(10,20,34,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(168,199,235,.18)}.brand{font-size:1rem;letter-spacing:.08em;font-weight:750;color:#f4f8ff;text-decoration:none}
+main{padding-top:30px;padding-bottom:56px}.page-title{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:750;letter-spacing:-.025em;margin-bottom:24px}
+.panel{background:linear-gradient(145deg,rgba(38,65,97,.98),rgba(25,45,69,.98));border:1px solid rgba(158,192,232,.25);border-radius:17px;padding:22px;margin-bottom:20px;box-shadow:0 14px 34px rgba(2,9,20,.22)}
+.form-label{font-weight:650;color:#edf5ff;margin-bottom:8px}.form-control,.form-select{background:#102239;color:#f1f6fd;border:1px solid #54708f;border-radius:10px;min-height:44px}.form-control:focus,.form-select:focus{background:#102239;color:#fff;border-color:#82bdff;box-shadow:0 0 0 .2rem #70b4ff26}.form-check-input{background-color:#102239;border-color:#7891ae}.form-check-input:checked{background-color:#438ce0;border-color:#438ce0}
+.metric-choice,.scope-choice{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #496584;border-radius:10px;background:#1b3552;min-height:44px}.metric-choice label,.scope-choice label{cursor:pointer;margin:0}.btn-primary{background:linear-gradient(135deg,#4b99eb,#3475c6);border:1px solid #76b7fa;color:white;border-radius:10px;font-weight:650;padding:11px 18px}.btn-primary:hover{background:linear-gradient(135deg,#64aaf4,#4388d7);border-color:#a5d1ff}.btn-outline-light{border-color:#89a3c1;color:#edf5ff;border-radius:10px}
+.muted{color:var(--muted)}.meta-row{display:flex;flex-wrap:wrap;gap:24px;color:#c8d8e9;font-size:.88rem}.meta-row strong{color:#fff;display:block;font-size:1.03rem}.matrix-group{margin-bottom:26px}.matrix-group:last-child{margin-bottom:0}.matrix-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.matrix-box{background:rgba(11,27,45,.48);border:1px solid #4a6685;border-radius:13px;padding:14px;min-width:0}.matrix-box h3{font-size:.96rem;font-weight:700;margin-bottom:8px}.ticker-list{font-size:.8rem;color:#c3d5e9;line-height:1.55;overflow-wrap:anywhere;min-height:38px}.matrix-wrap{overflow:auto}.matrix-table{width:100%;border-collapse:separate;border-spacing:2px;font-size:.72rem;text-align:center;min-width:310px}.matrix-table th{background:#1a3049;color:#f1f6fd;font-weight:650;padding:6px 5px;white-space:nowrap}.matrix-table td{border-radius:4px;padding:7px 5px;font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}
+.selection-title{font-size:1.06rem;font-weight:700;margin-bottom:14px}.scope-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.scope-choice{min-height:54px}.scope-choice input{margin:0}.score-table{width:100%;border-collapse:collapse;margin:0;font-variant-numeric:tabular-nums}.score-table th,.score-table td{padding:13px 14px;border-bottom:1px solid #4a6685;text-align:left}.score-table th{color:#c8d8e9;font-size:.85rem;font-weight:650}.score-table td{font-weight:700;font-size:1.04rem}.score-value{font-size:1.25rem;color:#d9edff}.analysis-heading{font-size:1.12rem;font-weight:750;margin-bottom:14px}.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.chart-card{background:rgba(12,27,44,.55);border:1px solid #496584;border-radius:13px;padding:13px;min-width:0}.chart-card h3{font-size:.95rem;font-weight:700;margin:0 0 10px}.chart{width:100%;height:auto;display:block;border-radius:8px;background:white}.score-inline{font-size:1rem;font-weight:750;color:#e0f0ff;margin-top:10px}.individual-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.individual-card{background:rgba(12,27,44,.55);border:1px solid #496584;border-radius:12px;padding:10px;min-width:0}.individual-card h4{font-size:.88rem;font-weight:700;margin:0 0 8px}.individual-card .chart{width:100%}.individual-card .score-inline{font-size:.92rem}.loading-panel{display:none;margin-top:16px;padding:14px;border:1px solid #5a7ca4;border-radius:12px;background:#18324d}.loading-track{height:6px;border-radius:10px;background:#2a4768;overflow:hidden}.loading-track:after{content:"";display:block;width:36%;height:100%;border-radius:10px;background:linear-gradient(90deg,#5ba8f3,#a7d8ff);animation:loadslide 1.15s ease-in-out infinite}.loading-stage{color:#d0e5fa;font-size:.86rem;margin-top:9px}@keyframes loadslide{0%{transform:translateX(-110%)}100%{transform:translateX(300%)}}
+.alert-danger{background:#522b35;color:#ffe8eb;border:1px solid #a85c6a;border-radius:12px}.footer{border-top:1px solid rgba(168,199,235,.18);padding-top:17px;margin-top:36px;color:#9fb3cb;font-size:.82rem}
+@media(max-width:991px){.matrix-grid,.individual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:767px){.matrix-grid,.chart-grid{grid-template-columns:1fr}.scope-grid{grid-template-columns:1fr}.individual-grid{grid-template-columns:1fr}.panel{padding:16px}.meta-row{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body>
+<nav class="navbar"><div class="container py-3 d-flex justify-content-between align-items-center"><a class="brand" href="/">ECONOPHYSICS LAB</a><a href="/" class="text-decoration-none" style="color:#e7f1ff">Ana sayfa</a></div></nav>
+<main class="container">
+<h1 class="page-title">Korelasyon Analizi</h1>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<section class="panel">
+<form method="post" id="matrix-form">
+{% csrf_token %}<input type="hidden" name="action" value="matrix">
+<div class="row g-3">
+<div class="col-md-4"><label class="form-label" for="country">Ülke</label><select class="form-select" id="country" name="country">{% for item in country_options %}<option value="{{ item.key }}" {% if country == item.key %}selected{% endif %}>{{ item.label }} ({{ item.count }})</option>{% endfor %}</select></div>
+<div class="col-md-4"><label class="form-label" for="stock_count">Hisse sayısı</label><input class="form-control" id="stock_count" name="stock_count" type="number" min="2" max="100" value="{{ stock_count }}" required></div>
+<div class="col-md-4"><label class="form-label" for="decimals">Log-getiri hassasiyeti</label><select class="form-select" id="decimals" name="decimals">{% for n in decimal_options %}<option value="{{ n }}" {% if decimals == n %}selected{% endif %}>{{ n }}{% if n == 7 %} — Önerilen{% endif %}</option>{% endfor %}</select></div>
+<div class="col-12"><label class="form-label d-block">Korelasyon ölçütleri</label><div class="d-flex flex-wrap gap-2">{% for item in metric_options %}<div class="metric-choice"><input class="form-check-input" type="checkbox" name="metrics" value="{{ item.key }}" id="metric-{{ item.key }}" {% if item.key in selected_metrics %}checked{% endif %}><label for="metric-{{ item.key }}">{{ item.label }}</label></div>{% endfor %}</div></div>
+<div class="col-12"><label class="form-label" for="algorithm">Hisse seçim yöntemi</label><select class="form-select" id="algorithm" name="algorithm">{% for item in algorithm_options %}<option value="{{ item.key }}" {% if algorithm == item.key %}selected{% endif %}>{{ item.label }}</option>{% endfor %}</select></div>
+</div>
+<div class="mt-4"><button class="btn btn-primary" type="submit" id="run-analysis">Matrisleri oluştur</button></div>
+<div class="loading-panel" id="loading-panel" aria-live="polite"><div class="d-flex justify-content-between align-items-center mb-2"><strong>Hesaplanıyor</strong><span class="spinner-border spinner-border-sm" role="status"></span></div><div class="loading-track"></div><div class="loading-stage" id="loading-stage">Veriler hazırlanıyor</div></div>
+</form>
+</section>
+{% if metadata %}
+<section class="panel"><div class="meta-row"><div>{{ metadata.country_label }}<strong>{{ metadata.usable_count }} / {{ metadata.universe_count }} hisse</strong></div><div>Gözlem<strong>{{ metadata.observation_count }}</strong></div><div>Tarih<strong>{{ metadata.start_date }} – {{ metadata.end_date }}</strong></div><div>Yöntem<strong>{{ algorithm_label }}</strong></div></div></section>
+{% endif %}
+{% if matrix_results %}
+<section class="panel">
+<div class="matrix-group"><h2 class="selection-title">En düşük bağımlılık</h2><div class="matrix-grid">
+{% for result in matrix_results %}<div class="matrix-box"><h3>{{ result.metric_label }}</h3><div class="ticker-list">{{ result.low_tickers|join:", " }}</div><div class="matrix-wrap">{{ result.low_matrix_html|safe }}</div></div>{% endfor %}
+</div></div>
+<div class="matrix-group"><h2 class="selection-title">En yüksek bağımlılık</h2><div class="matrix-grid">
+{% for result in matrix_results %}<div class="matrix-box"><h3>{{ result.metric_label }}</h3><div class="ticker-list">{{ result.high_tickers|join:", " }}</div><div class="matrix-wrap">{{ result.high_matrix_html|safe }}</div></div>{% endfor %}
+</div></div>
+</section>
+<section class="panel">
+<h2 class="selection-title">Hangi dağılımları hesaplayalım?</h2>
+<form method="post">
+{% csrf_token %}<input type="hidden" name="action" value="analyze"><input type="hidden" name="token" value="{{ token }}">
+<div class="scope-grid">{% for item in analysis_options %}<div class="scope-choice"><input class="form-check-input" type="checkbox" name="analysis_types" value="{{ item.key }}" id="scope-{{ item.key }}" {% if item.key in selected_analysis_types %}checked{% endif %}><label for="scope-{{ item.key }}">{{ item.label }}</label></div>{% endfor %}</div>
+<button class="btn btn-primary mt-3" type="submit">Karşılaştır</button>
+</form>
+</section>
+{% endif %}
+{% if analysis_results %}
+<section class="panel">
+<h2 class="selection-title">Gauss benzerliği</h2>
+<div class="table-responsive"><table class="score-table"><thead><tr><th>Ölçüt</th>{% if "low" in selected_analysis_types %}<th>En düşük</th>{% endif %}{% if "high" in selected_analysis_types %}<th>En yüksek</th>{% endif %}{% if "individual" in selected_analysis_types %}<th>Tekil hisseler (ortalama)</th>{% endif %}</tr></thead><tbody>
+{% for result in analysis_results %}<tr><th>{{ result.metric_label }}</th>{% if "low" in selected_analysis_types %}<td><span class="score-value">{{ result.low.portfolio_stats.gaussian_similarity|floatformat:1 }} / 100</span></td>{% endif %}{% if "high" in selected_analysis_types %}<td><span class="score-value">{{ result.high.portfolio_stats.gaussian_similarity|floatformat:1 }} / 100</span></td>{% endif %}{% if "individual" in selected_analysis_types %}<td><span class="score-value">{{ result.individual_average|floatformat:1 }} / 100</span></td>{% endif %}</tr>{% endfor %}
+</tbody></table></div>
+</section>
+{% for result in analysis_results %}
+<section class="panel">
+<h2 class="analysis-heading">{{ result.metric_label }}</h2>
+<div class="chart-grid">
+{% if result.low %}<div class="chart-card"><h3>En düşük bağımlılıklı portföy</h3><img class="chart" src="data:image/png;base64,{{ result.low.portfolio_image }}" alt="En düşük bağımlılıklı portföy dağılımı"><div class="score-inline">{{ result.low.portfolio_stats.gaussian_similarity|floatformat:1 }} / 100</div></div>{% endif %}
+{% if result.high %}<div class="chart-card"><h3>En yüksek bağımlılıklı portföy</h3><img class="chart" src="data:image/png;base64,{{ result.high.portfolio_image }}" alt="En yüksek bağımlılıklı portföy dağılımı"><div class="score-inline">{{ result.high.portfolio_stats.gaussian_similarity|floatformat:1 }} / 100</div></div>{% endif %}
+</div>
+{% if result.individual %}<div class="mt-4"><h3 class="analysis-heading">Tekil hisseler · ortalama {{ result.individual_average|floatformat:1 }} / 100</h3><div class="individual-grid">{% for stock in result.individual %}<div class="individual-card"><h4>{{ stock.ticker }}</h4><img class="chart" src="data:image/png;base64,{{ stock.image }}" alt="{{ stock.ticker }} getiri dağılımı"><div class="score-inline">{{ stock.stats.gaussian_similarity|floatformat:1 }} / 100</div></div>{% endfor %}</div></div>{% endif %}
+</section>
+{% endfor %}
+{% endif %}
+<footer class="footer d-flex justify-content-between"><span>ECONOPHYSICS LAB</span><a href="/" class="text-decoration-none" style="color:#b8cde5">Ana sayfa</a></footer>
+</main>
+<script>
+(function(){
+ const form=document.getElementById('matrix-form'),panel=document.getElementById('loading-panel'),stage=document.getElementById('loading-stage');
+ if(form&&panel&&stage){form.addEventListener('submit',function(){panel.style.display='block';const steps=['Piyasa verileri indiriliyor','Getiriler hazırlanıyor','Korelasyon matrisleri hesaplanıyor','Portföyler seçiliyor'];let i=0;stage.textContent=steps[0];const timer=window.setInterval(function(){i++;if(i>=steps.length){window.clearInterval(timer);return;}stage.textContent=steps[i];},4200);const button=document.getElementById('run-analysis');if(button){button.disabled=true;button.textContent='Hesaplanıyor…';}});}
+})();
+</script>
+</body></html>

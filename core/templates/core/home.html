@@ -1,58 +1,30 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Econophysics Lab</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <style>
-body {background:#101827;color:#e8edf5;font-family:Arial}
-.navbar {background:#172338}
-.hero {padding:90px 0}
-.tool {background:#1b2940;border:1px solid #34445d;border-radius:14px;padding:25px;height:100%;transition:.2s}
-.tool:hover {border-color:#65a9ff;transform:translateY(-3px)}
-.muted {color:#a8b6ca}
-.btn-primary {background:#397bd5;border:0}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#091525;--panel:#142b45;--panel2:#1b3a5a;--line:#365777;--text:#f5f8fd;--muted:#b8cbe0;--blue:#79bdff;--teal:#55d4c1;--red:#f08d80}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#254a70 0%,#142b45 36%,#091525 82%);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.navbar{background:rgba(7,17,30,.76);backdrop-filter:blur(15px);border-bottom:1px solid rgba(160,199,235,.2)}.brand{font-size:.96rem;letter-spacing:.11em;font-weight:800;color:#fff;text-decoration:none}.nav-mark{width:10px;height:10px;border-radius:3px;background:linear-gradient(135deg,var(--blue),var(--teal));display:inline-block;margin-right:10px;transform:rotate(45deg)}
+.main{padding-top:clamp(40px,7vh,76px);padding-bottom:40px}.hero{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;margin-bottom:34px}.eyebrow{color:#a9d4fa;font-size:.72rem;font-weight:750;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}.hero h1{font-size:clamp(2.5rem,5vw,4.35rem);font-weight:800;line-height:1.02;letter-spacing:-.055em;margin:0 0 15px}.hero h1 span{color:var(--blue)}.hero-sub{font-size:1rem;color:#d0deed;margin:0 0 23px}.metric-chips{display:flex;gap:8px;flex-wrap:wrap}.metric-chip{font-size:.75rem;color:#d8eaff;border:1px solid #50749a;background:rgba(48,83,119,.46);border-radius:99px;padding:7px 11px}
+.visual{min-height:230px;border:1px solid rgba(143,190,232,.32);border-radius:22px;background:linear-gradient(145deg,rgba(35,69,104,.9),rgba(15,34,55,.92));box-shadow:0 22px 48px rgba(0,0,0,.26);padding:22px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.visual:before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(77,156,226,.14);filter:blur(38px);right:-60px;top:-100px}.heat-grid{display:grid;grid-template-columns:repeat(9,22px);gap:5px;transform:rotate(-7deg);position:relative}.heat-grid i{height:22px;border-radius:5px;background:#477aa9;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}.heat-grid i:nth-child(3n){background:#6ca8d6}.heat-grid i:nth-child(4n){background:#d0786f}.heat-grid i:nth-child(5n){background:#244969}.heat-grid i:nth-child(7n){background:#4ab8aa}.heat-grid i:nth-child(11n){background:#a6cce8}.heat-grid i:nth-child(13n){background:#b86461}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px}.section-head h2{font-size:1.05rem;font-weight:750;margin:0}.section-head span{font-size:.78rem;color:#a9bfd6}.tool-card{height:100%;min-height:205px;padding:24px;border-radius:18px;background:linear-gradient(145deg,rgba(35,67,101,.98),rgba(19,42,66,.98));border:1px solid rgba(158,192,232,.3);box-shadow:0 16px 36px rgba(2,9,20,.22);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;position:relative;overflow:hidden}.tool-card.active:hover{transform:translateY(-4px);border-color:#9bd0ff;box-shadow:0 22px 45px rgba(2,9,20,.35)}.tool-card.primary{background:linear-gradient(145deg,#28537d,#183b5f);border-color:#5485b1}.tool-icon{width:48px;height:48px;border-radius:14px;background:#396b99;color:#e3f2ff;display:grid;place-items:center;margin-bottom:23px}.tool-icon.teal{background:#22675f;color:#d9fff7}.tool-icon.copper{background:#754b4c;color:#ffe8e4}.tool-card h3{font-size:1.18rem;font-weight:750;margin:0 0 12px}.tool-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:15px}.tool-tags span{font-size:.68rem;padding:5px 8px;border:1px solid rgba(186,216,244,.25);border-radius:7px;color:#d4e7f8;background:rgba(8,21,37,.2)}.open-link{color:#cbe7ff;font-size:.82rem;font-weight:700}.open-link span{margin-left:5px}.soon{display:inline-block;color:#ffe0d9;background:rgba(171,88,78,.22);border:1px solid rgba(222,133,120,.55);border-radius:999px;padding:6px 11px;font-size:.72rem;font-weight:700}.mini-note{margin-top:28px;padding:15px 18px;border-top:1px solid rgba(168,199,235,.2);border-bottom:1px solid rgba(168,199,235,.2);display:flex;justify-content:center;gap:16px;align-items:center;flex-wrap:wrap;color:#b7cde3;font-size:.78rem;letter-spacing:.08em}.mini-note b{color:#eaf5ff;font-weight:700}.mini-note i{font-style:normal;color:#6898c1}.footer{color:#91a9c2;padding:22px 0 4px;font-size:.78rem;display:flex;justify-content:space-between;margin-top:12px}
+a{text-decoration:none;color:inherit}@media(max-width:767px){.main{padding-top:34px}.hero{grid-template-columns:1fr}.visual{min-height:150px}.heat-grid{grid-template-columns:repeat(9,15px);gap:4px}.heat-grid i{height:15px}.tool-card{min-height:180px}.mini-note{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head>
 <body>
-<nav class="navbar navbar-dark">
-<div class="container">
-<a class="navbar-brand fw-bold" href="/">ECONOPHYSICS LAB</a>
-<span class="muted">Research & Computation</span>
-</div>
-</nav>
-<main class="container">
+<nav class="navbar"><div class="container py-3"><a class="brand" href="/">ECONOPHYSICS LAB</a></div></nav>
+<main class="container main">
 <section class="hero">
-<p class="text-info fw-bold">RESEARCH PLATFORM</p>
-<h1 class="display-4 fw-bold">Econophysics Lab</h1>
-<p class="muted fs-5">Ekonofizik araştırmaları için hesaplama, analiz ve kodlama ortamı.</p>
+<div><h1>Econophysics<br><span>Lab.</span></h1></div>
 </section>
-<h3 class="mb-4">Çalışma Alanları</h3>
-<div class="row g-4 mb-5">
-<div class="col-md-4">
-<div class="tool">
-<h4>Korelasyon Matrisi</h4>
-<p class="muted">Korelasyon matrisleri oluşturma ve inceleme.</p>
-<a href="/correlation/" class="btn btn-primary">Aç</a>
-</div></div>
-<div class="col-md-4">
-<div class="tool">
-<h4>Hesaplama Araçları</h4>
-<p class="muted">Katsayı ve matematiksel hesaplamalar.</p>
-<a href="#" class="btn btn-outline-light">Yakında</a>
-</div></div>
-<div class="col-md-4">
-<div class="tool">
-<h4>Python Laboratuvarı</h4>
-<p class="muted">Tarayıcıda Python kodu yazma ve çalıştırma.</p>
-<a href="/code/" class="btn btn-outline-light">Aç</a>
-</div></div>
-</div>
-</main>
-<footer class="container py-4 muted border-top border-secondary">
-Econophysics Lab · Research Platform
-</footer>
-</body>
-</html>
+<div class="section-head"><h2>Analiz araçları</h2><span>01 / 03 aktif</span></div>
+<section class="row g-3 g-lg-4">
+<div class="col-md-4"><a href="/correlation/"><article class="tool-card primary active"><div class="tool-icon"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 17 8 11l4 3 8-9"/><path d="M15 5h5v5"/></svg></div><h3>Korelasyon Analizi</h3><div class="tool-tags"><span>Matrisler</span><span>Portföyler</span><span>Gauss uyumu</span></div><span class="open-link">Analizi aç <span>↗</span></span></article></a></div>
+<div class="col-md-4"><article class="tool-card"><div class="tool-icon teal"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg></div><h3>Portföy Seçimi</h3><span class="soon">Yakında</span></article></div>
+<div class="col-md-4"><article class="tool-card"><div class="tool-icon copper"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="4"/></svg></div><h3>Hisse Tahmin Robotu</h3><span class="soon">Yakında</span></article></div>
+</section>
+<footer class="footer"><span>ECONOPHYSICS LAB</span><span>QUANTITATIVE RESEARCH</span></footer>
+</main></body></html>

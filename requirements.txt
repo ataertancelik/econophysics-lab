@@ -4,3 +4,7 @@ scipy
 pandas
 gunicorn
 whitenoise
+yfinance
+matplotlib
+dcor
+jinja2
