@@ -40,11 +40,19 @@ ALGORITHM_DESCRIPTIONS = {
 }
 
 
+
+def _set_diagonal(frame, value):
+    result = frame.copy()
+    for i in range(min(result.shape)):
+        result.iat[i, i] = value
+    return result
+
+
 def pearson_matrix(returns: pd.DataFrame) -> pd.DataFrame:
     """Pearson matrix calculated from the same synchronized return panel."""
     matrix = returns.corr(method="pearson")
     matrix = (matrix + matrix.T) / 2
-    np.fill_diagonal(matrix.values, 1.0)
+    matrix = _set_diagonal(matrix, 1.0)
     return matrix
 
 
@@ -166,7 +174,7 @@ def _score_matrix(
         scores = scores.clip(lower=-1, upper=1)
     else:
         scores = scores.clip(lower=0, upper=1)
-    np.fill_diagonal(scores.values, 0.0)
+    scores = _set_diagonal(scores, 0.0)
     return scores
 
 
@@ -184,8 +192,7 @@ def consensus_matrix(matrices: dict[str, pd.DataFrame]) -> pd.DataFrame:
     for metric, matrix in matrices.items():
         scores = matrix.abs() if metric == "pearson" else matrix.copy()
         scores = scores.clip(lower=0, upper=1)
-        np.fill_diagonal(scores.values, 0.0)
-
+        scores = _set_diagonal(scores, 0.0)
         upper_pairs = [
             scores.iat[i, j]
             for i, j in combinations(range(len(names)), 2)
@@ -198,7 +205,7 @@ def consensus_matrix(matrices: dict[str, pd.DataFrame]) -> pd.DataFrame:
         pair_ranks.append(rank_matrix)
 
     combined = sum(pair_ranks) / len(pair_ranks)
-    np.fill_diagonal(combined.values, 0.0)
+    combined = _set_diagonal(combined, 0.0)
     return combined
 
 
@@ -285,8 +292,7 @@ def _hierarchical_select(
 ) -> list[str]:
     names = scores.index.tolist()
     distance = (1.0 - scores).clip(lower=0.0, upper=1.0)
-    np.fill_diagonal(distance.values, 0.0)
-
+    distance = _set_diagonal(distance, 0.0)
     condensed = squareform(distance.to_numpy(dtype=float), checks=False)
     tree = linkage(condensed, method="average")
     labels = cut_tree(tree, n_clusters=[count]).reshape(-1)
@@ -303,7 +309,7 @@ def _hierarchical_select(
         # Pick the cluster member with the smallest mean relationship
         # to the other members of the same cluster.
         within = scores.loc[cluster, cluster].copy()
-        np.fill_diagonal(within.values, np.nan)
+        within = _set_diagonal(within, np.nan)
         means = within.mean(axis=1)
         selected.append(means.idxmin())
 
@@ -342,7 +348,7 @@ def select_assets(
 
     if precomputed_scores:
         scores = matrix.copy().astype(float)
-        np.fill_diagonal(scores.values, 0.0)
+        scores = _set_diagonal(scores, 0.0)
     else:
         scores = _score_matrix(matrix, metric, algorithm)
 
